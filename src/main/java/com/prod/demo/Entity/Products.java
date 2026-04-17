@@ -33,10 +33,10 @@ public class Products {
 	public void setId(Long id) {
 		this.id = id;
 	}
-	public String getNamae() {
+	public String getName() {
 		return name;
 	}
-	public void setNamae(String name) {
+	public void setName(String name) {
 		this.name = name;
 	}
 	public String getDescription() {

@@ -9,12 +9,14 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.prod.demo.Entity.Products;
 import com.prod.demo.Service.ServiceProduct;
 
 @RestController
+@RequestMapping("/api")
 public class ControllerProduct {
 	
 	@Autowired
@@ -25,7 +27,7 @@ public class ControllerProduct {
 		return service.addProducts(prod);
 	}
 	
-	@GetMapping("/{id}")
+	@GetMapping("/product/{id}")
 	public Object getProduct(@PathVariable Long id) {
 		Products res = service.getProduct(id);
 		
@@ -40,7 +42,7 @@ public class ControllerProduct {
 		return service.updateProduct(id,prod);
 	}
 	
-	@DeleteMapping("/{id}")
+	@DeleteMapping("/delete/{id}")
 	public String delete(@PathVariable Long id) {
 		return service.deleteProduct(id);
 	}
